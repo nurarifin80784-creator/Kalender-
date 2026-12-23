@@ -7,7 +7,7 @@ on:
   # Memungkinkan dijalankan manual dari tab Actions
   workflow_dispatch:
 
-# Izin agar GitHub Actions bisa mengunggah dan men-deploy ke Pages
+# Izin wajib agar GitHub Actions bisa mengaktifkan dan deploy ke Pages
 permissions:
   contents: read
   pages: write
@@ -30,6 +30,8 @@ jobs:
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload file aplikasi
         uses: actions/upload-pages-artifact@v3
@@ -39,10 +41,4 @@ jobs:
       - name: Deploy ke GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-    
-      - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-          
         
